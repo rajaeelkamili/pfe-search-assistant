@@ -1,6 +1,8 @@
 # PFE Search Assistant
 
-un assistant agentic qui m'aide dans ma propre recherche de PFE : analyse d'offres, matching avec mon profil, et génération de lettres de motivation qui citent mes vrais projets plutôt que des généralités.
+> **English summary.** An agentic assistant for my own final-year internship search: it analyses job offers, matches them to my profile (TF-IDF), answers questions with RAG over my project READMEs, and drafts cover letters that cite my real projects.
+
+Un assistant agentique qui m'aide dans ma propre recherche de PFE : analyse d'offres, matching avec mon profil, et génération de lettres de motivation qui citent mes vrais projets plutôt que des généralités.
 
 ## Architecture
 
