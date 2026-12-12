@@ -1,10 +1,24 @@
 # PFE Search Assistant
 
+[![CI](https://github.com/rajaeelkamili/pfe-search-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/rajaeelkamili/pfe-search-assistant/actions/workflows/ci.yml) ![Python](https://img.shields.io/badge/python-3.11-blue) [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 > **English summary.** An agentic assistant for my own final-year internship search: it analyses job offers, matches them to my profile (TF-IDF), answers questions with RAG over my project READMEs, and drafts cover letters that cite my real projects.
 
 Un assistant agentique qui m'aide dans ma propre recherche de PFE : analyse d'offres, matching avec mon profil, et génération de lettres de motivation qui citent mes vrais projets plutôt que des généralités.
 
 ## Architecture
+
+```mermaid
+flowchart LR
+  O[Job offer] --> M[Matching<br/>skills + TF-IDF]
+  O --> A[Agent LangChain<br/>Qwen2.5 via Ollama]
+  P[(profile.json)] --> M
+  D[(Project READMEs)] --> R[Hybrid RAG<br/>BM25 + FAISS]
+  A --> M
+  A --> R
+  A --> L[Cover letter citing real projects]
+  M --> API[FastAPI /match]
+```
 
 ```
 data/profile.json          — mon profil structuré (skills, expérience, projets)
