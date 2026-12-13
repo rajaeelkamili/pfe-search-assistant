@@ -53,6 +53,8 @@ Offre : *"Stage PFE en Machine Learning, PyTorch, Docker, deployment MLOps, RAG 
 ```
 (Score plus bas ici car l'offre est très courte — le score TF-IDF pondère la richesse du contexte, pas seulement les mots-clés exacts.)
 
+![Réponse de l'endpoint POST /analyze dans Swagger UI](docs/api-analyze.webp)
+
 ## Lancer le projet
 
 ```bash
