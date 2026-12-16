@@ -1,14 +1,12 @@
 """
-Capstone (partie 3/3) — Agent complet : matching + RAG + génération de lettre.
+Agent complet : matching, RAG sur le portfolio et génération de lettre.
 
-A LANCER CHEZ TOI (nécessite Ollama) :
+Prérequis :
     ollama pull qwen2.5:3b
     python agent.py
 
-L'agent orchestre 3 outils : il analyse l'offre, retrouve les projets
-pertinents dans ton portfolio, PUIS rédige une lettre qui cite des
-détails précis (pas des généralités) -- c'est le tool-calling qui
-fait la différence avec un simple prompt ChatGPT.
+L'agent orchestre trois outils : il analyse l'offre, retrouve les projets
+pertinents dans le portfolio, puis rédige une lettre qui cite des détails précis.
 """
 
 from langchain_ollama import ChatOllama
