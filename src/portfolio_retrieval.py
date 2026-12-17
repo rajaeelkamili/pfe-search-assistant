@@ -1,12 +1,11 @@
 """
-Capstone (partie 2/3) — RAG sur ton propre portfolio.
+RAG hybride (BM25 + FAISS) sur les READMEs du portfolio.
 
-Objectif : permettre à l'agent de retrouver les détails techniques
-précis d'un de tes projets pour les citer dans une lettre de motivation
--- plutôt que de réciter une description générique.
-
-Réutilise le pattern hybride BM25+FAISS du projet 4 (RAG & Agentic AI).
+Permet à l'agent de retrouver les détails techniques d'un projet pour les citer
+dans une lettre. Même approche que le dépôt rag-agentic-langchain.
 """
+
+from pathlib import Path
 
 from langchain_community.document_loaders import DirectoryLoader, TextLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -16,7 +15,11 @@ from langchain_core.embeddings import Embeddings
 from langchain_community.vectorstores import FAISS
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-loader = DirectoryLoader("../data/portfolio_docs", glob="*.md", loader_cls=TextLoader)
+DOCS_DIR = Path(__file__).resolve().parent.parent / "data" / "portfolio_docs"
+
+loader = DirectoryLoader(
+    str(DOCS_DIR), glob="*.md", loader_cls=TextLoader, loader_kwargs={"encoding": "utf-8"}
+)
 documents = loader.load()
 
 splitter = RecursiveCharacterTextSplitter(chunk_size=400, chunk_overlap=60)
@@ -52,7 +55,7 @@ def search_portfolio(query, top_k=3):
     """Retrouve les passages les plus pertinents du portfolio pour une requête donnée."""
     results = portfolio_retriever.invoke(query)
     return [
-        {"source": r.metadata["source"].split("/")[-1], "content": r.page_content}
+        {"source": Path(r.metadata["source"]).name, "content": r.page_content}
         for r in results[:top_k]
     ]
 

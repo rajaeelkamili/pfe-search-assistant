@@ -1,22 +1,23 @@
 """
-Capstone (partie 1/3) — Matching profil <-> offre de stage.
+Matching entre le profil et une offre de stage.
 
-Objectif : analyser une offre de PFE et calculer un score d'adéquation
-avec le profil, en identifiant les compétences qui matchent et celles
-qui manquent -- utile pour prioriser les candidatures ET pour savoir
-quoi mettre en avant dans la lettre de motivation.
-
-Cette partie ne nécessite AUCUN LLM -- c'est du matching lexical/TF-IDF,
-transparent et explicable (contrairement à "l'IA a dit 80%" sans détail).
+Calcule un score d'adéquation et liste les compétences qui correspondent ainsi
+que les lacunes possibles. Aucun LLM : le matching est lexical (mots-clés et
+TF-IDF), donc transparent et explicable.
 """
 
 import json
 import re
+from pathlib import Path
+
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 
-def load_profile(path="../data/profile.json"):
+PROFILE_PATH = Path(__file__).resolve().parent.parent / "data" / "profile.json"
+
+
+def load_profile(path=PROFILE_PATH):
     with open(path, "r", encoding="utf-8") as f:
         return json.load(f)
 
@@ -50,7 +51,6 @@ def analyze_match(job_description, profile):
 
     # 1. Correspondance exacte : quelles compétences du profil apparaissent dans l'offre ?
     matched_skills = []
-    missing_relevant_skills = []
     for skill in skills:
         skill_lower = skill.lower()
         # gère les compétences multi-mots (ex: "Machine Learning")
