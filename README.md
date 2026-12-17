@@ -17,7 +17,7 @@ flowchart LR
   A --> M
   A --> R
   A --> L[Cover letter citing real projects]
-  M --> API[FastAPI /match]
+  M --> API[FastAPI /analyze]
 ```
 
 ```
@@ -34,7 +34,7 @@ src/api.py                  — API FastAPI pour la partie matching
 
 **Matching (`matching.py`)** — Compare une offre de stage à mon profil sur deux axes : correspondance exacte de compétences nommées, et similarité TF-IDF globale (contexte). Retourne un score composite + les compétences qui matchent + les lacunes potentielles réelles (testé : détecte correctement "Kubernetes" et "Computer Vision" comme lacunes sur un exemple).
 
-**RAG portfolio (`portfolio_retrieval.py`)** — Réutilise le pattern hybride BM25+FAISS du projet 4, appliqué à mes propres READMEs de projets, pour retrouver le bon projet à citer selon le sujet de l'offre.
+**RAG portfolio (`portfolio_retrieval.py`)** — Réutilise le pattern hybride BM25+FAISS de [rag-agentic-langchain](https://github.com/rajaeelkamili/rag-agentic-langchain), appliqué à mes propres READMEs de projets, pour retrouver le bon projet à citer selon le sujet de l'offre.
 
 **Agent (`agent.py`)** — Orchestre 3 outils (`analyze_job_match`, `search_my_portfolio`, `get_experience_summary`) via LangChain + Qwen2.5 (Ollama) pour produire une lettre de motivation qui cite des détails techniques précis plutôt que des formules génériques.
 
@@ -74,6 +74,15 @@ uvicorn api:app --reload --port 8000
 # 1. ollama pull qwen2.5:3b
 # 2. python agent.py
 ```
+
+## Tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
+Les tests tournent aussi dans la CI à chaque push. Ils couvrent le matching, le RAG sur le portfolio et l'API, sans LLM.
 
 ## Prochaines améliorations possibles
 
